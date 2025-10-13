@@ -23,6 +23,7 @@ declare const APP: any;
 
     APP.cart.forEach((item: { id: string; qty: number }) => {
       const c = byId(item.id);
+      if (!c) return; // Skip if course missing
       const card = document.createElement("div");
       card.className = "card visible";
       card.innerHTML = `
