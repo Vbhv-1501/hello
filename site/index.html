@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduFlow — Learn, Grow, Succeed</title>
+  <meta name="description" content="Modern animated course marketplace with blogs and an engaging experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- Global Loader -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <p>Loading your learning experience…</p>
+  </div>
+
+  <!-- Navigation -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <span class="logo-mark">E</span>duFlow
+      </a>
+      <nav class="nav">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#courses" class="nav-link">Courses</a>
+        <a href="#blogs" class="nav-link">Blogs</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="btn btn-primary nav-cta">Get Started</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero / Home -->
+  <section id="home" class="section hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Learn with motion.
+          <span class="accent">Grow with intent.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Discover curated courses and insightful blogs designed to accelerate your journey.
+          Beautifully animated. Intentionally crafted.
+        </p>
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-primary">Browse Courses</a>
+          <a href="#blogs" class="btn btn-secondary">Read Blogs</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-number" data-count="120">0</div>
+            <div class="stat-label">Lessons</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number" data-count="25">0</div>
+            <div class="stat-label">Courses</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number" data-count="18">0</div>
+            <div class="stat-label">Authors</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="orbs">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+          <div class="orb orb-4"></div>
+        </div>
+        <div class="floating-card">
+          <div class="fc-title">Motion Design</div>
+          <div class="fc-body">Master smooth UI animations and delightful micro-interactions.</div>
+          <div class="fc-footer">Level: Intermediate</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="mouse">
+        <div class="wheel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Popular Courses</h2>
+        <p>Buy and start learning instantly. Secure checkout links supported.</p>
+      </div>
+      <div id="course-filters" class="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="design">Design</button>
+        <button class="chip" data-filter="development">Development</button>
+        <button class="chip" data-filter="marketing">Marketing</button>
+      </div>
+      <div id="courses-grid" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- Blogs -->
+  <section id="blogs" class="section alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Latest Blogs</h2>
+        <p>Stay ahead with insights from industry experts.</p>
+      </div>
+      <div id="blogs-grid" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container about-grid">
+      <div class="about-content">
+        <h2>About Us</h2>
+        <p>
+          EduFlow is a modern learning platform focused on craftsmanship, clarity,
+          and delightful experiences. We combine rigorous content with immersive
+          motion to meaningfully accelerate your growth.
+        </p>
+        <ul class="about-list">
+          <li>Curated courses by practitioners</li>
+          <li>Guided learning paths</li>
+          <li>Community and mentorship</li>
+          <li>Secure checkout with Stripe links</li>
+        </ul>
+      </div>
+      <div class="about-visual">
+        <div class="about-card">
+          <div class="ac-row">
+            <span class="ac-label">Trust</span>
+            <span class="ac-value">4.8/5</span>
+          </div>
+          <div class="ac-row">
+            <span class="ac-label">Students</span>
+            <span class="ac-value">12,300+</span>
+          </div>
+          <div class="ac-row">
+            <span class="ac-label">Completion</span>
+            <span class="ac-value">92%</span>
+          </div>
+          <div class="ac-progress">
+            <div class="ac-progress-bar" style="width: 78%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / CTA -->
+  <section id="contact" class="section alt cta">
+    <div class="container cta-grid">
+      <div>
+        <h2>Ready to begin?</h2>
+        <p>Join thousands of learners leveling up their craft.</p>
+      </div>
+      <div>
+        <a href="#courses" class="btn btn-primary btn-lg">Start Learning</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark">E</span>duFlow
+        </a>
+        <p>Elegant learning, powered by motion.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#blogs">Blogs</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="footer-social">
+        <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> EduFlow. All rights reserved.</span>
+      <span>Made with care and motion.</span>
+    </div>
+  </footer>
+
+  <!-- Course Modal -->
+  <div id="course-modal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close">×</button>
+      <div class="modal-body">
+        <div class="modal-left">
+          <img id="modal-image" alt="Course cover" />
+        </div>
+        <div class="modal-right">
+          <h3 id="modal-title"></h3>
+          <p id="modal-description"></p>
+          <div class="modal-meta">
+            <span id="modal-category" class="chip"></span>
+            <span id="modal-level" class="chip"></span>
+            <span id="modal-price" class="chip chip-dark"></span>
+          </div>
+          <div class="modal-actions">
+            <button id="modal-buy" class="btn btn-primary">Buy Now</button>
+            <button id="modal-save" class="btn btn-secondary">Save</button>
+          </div>
+          <div class="modal-note">
+            Secure checkout opens in a new tab if the course has a checkout_url.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog Modal -->
+  <div id="blog-modal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close">×</button>
+      <div class="modal-body">
+        <div class="modal-right single">
+          <h3 id="blog-modal-title"></h3>
+          <div id="blog-modal-meta" class="modal-meta"></div>
+          <div id="blog-modal-content" class="blog-content"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
