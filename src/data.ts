@@ -1,6 +1,28 @@
 // Centralized dataset for courses and blogs with SEO slugs
 
-window.DATA = {
+export type Course = {
+  id: string;
+  slug: string;
+  title: string;
+  category: "design" | "development" | "marketing";
+  level: "Beginner" | "Intermediate" | "Advanced";
+  price: number;
+  image: string;
+  description: string;
+};
+
+export type Blog = {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  cover: string;
+  author: string;
+  date: string;
+  content: string;
+};
+
+export const DATA: { courses: Course[]; blogs: Blog[] } = {
   courses: [
     {
       id: "c1",
@@ -110,3 +132,7 @@ Aim for clarity, one feature at a time. Measure and improve.
     }
   ]
 };
+
+// Attach to window for HTML pages that load compiled JS directly
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+(window as any).DATA = DATA;

@@ -1,11 +1,14 @@
-// Blogs listing page with SEO-friendly links to static detail pages
+// Blogs listing page with SEO-friendly links to static detail pages (TypeScript)
+import { qs, qsa } from "./common";
+import { DATA } from "./data";
 
 (function renderBlogsPage() {
-  const grid = APP.qs("#blogs-grid");
+  const grid = qs("#blogs-grid");
 
-  function render(list) {
+  function render() {
+    if (!grid) return;
     grid.innerHTML = "";
-    list.forEach(b => {
+    DATA.blogs.forEach(b => {
       const url = `/blogs/${b.slug}/`;
       const card = document.createElement("a");
       card.className = "card";
@@ -25,9 +28,9 @@
       `;
       grid.appendChild(card);
     });
-    const io = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add("visible")), { threshold: .25 });
-    APP.qsa(".card", grid).forEach(c => io.observe(c));
+    const io = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && (e.target as HTMLElement).classList.add("visible")), { threshold: .25 });
+    qsa(".card", grid).forEach(c => io.observe(c));
   }
 
-  render(DATA.blogs);
+  render();
 })();
