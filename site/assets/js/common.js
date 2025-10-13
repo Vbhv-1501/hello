@@ -1,4 +1,4 @@
-// Common utilities, global state, nav, cart, and page helpers
+// Common utilities, global state, nav, cart, page helpers, and theme toggle
 
 window.APP = (function() {
   const saved = JSON.parse(localStorage.getItem("saved_courses") || "[]");
@@ -6,12 +6,31 @@ window.APP = (function() {
 
   const qs = (sel, parent = document) => parent.querySelector(sel);
   const qsa = (sel, parent = document) => [...parent.querySelectorAll(sel)];
-  const formatPrice = (p) => `$${Number(p).toFixed(2)}`;
+  const formatPrice = (p) => `${Number(p).toFixed(2)}`;
   const byId = (id) => DATA.courses.find(c => c.id === id);
   const bySlug = (slug) => DATA.courses.find(c => c.slug === slug);
 
   function saveCart() { localStorage.setItem("cart", JSON.stringify(cart)); }
   function saveSaved() { localStorage.setItem("saved_courses", JSON.stringify(saved)); }
+
+  // Theme
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    localStorage.setItem("theme", t);
+    const btn = qs("#theme-toggle");
+    if (btn) btn.textContent = t === "light" ? "Dark Mode" : "Light Mode";
+  }
+  function initTheme() {
+    const stored = localStorage.getItem("theme");
+    const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+    const initial = stored || (prefersLight ? "light" : "dark");
+    applyTheme(initial);
+    const btn = qs("#theme-toggle");
+    btn?.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      applyTheme(next);
+    });
+  }
 
   // Loader
   document.addEventListener("DOMContentLoaded", () => {
@@ -19,6 +38,7 @@ window.APP = (function() {
     setTimeout(() => loader && loader.classList.add("hidden"), 400);
     const year = qs("#year");
     if (year) year.textContent = new Date().getFullYear().toString();
+    initTheme();
   });
 
   // Navbar toggle
