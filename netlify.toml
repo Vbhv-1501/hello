@@ -1,0 +1,19 @@
+[build]
+  publish = "site"
+
+[[redirects]]
+  from = "/*"
+  to = "/:splat"
+  status = 200
+
+# Ensure clean URLs
+[build.environment]
+  NETLIFY_USE_YARN = "true"
+
+# Basic headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
